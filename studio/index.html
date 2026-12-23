@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조은애의 AI글쓰기 제작소</title>
+<meta name="description" content="살아온 이야기를 AI와 함께 한 권의 책으로. 시니어를 위한 전자책, 블로그 글쓰기 수업.">
+<meta property="og:title" content="조은애의 AI글쓰기 제작소">
+<meta property="og:description" content="컴퓨터가 서툴러도 괜찮습니다. 살아온 이야기면 충분합니다.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#1c1a5e;--deep:#131144;--pink:#ff7fae;--lamp:#ffd45e;
+--bg:light-dark(#fff,#15132f);--soft:light-dark(#ffe9f1,#231f4d);--ink:light-dark(#1b1940,#f3f0ff);--sub:light-dark(#55527a,#bdb8e0);--line:light-dark(#d9d5ea,#403b75);--rose:light-dark(#b8245f,#ff9dc1);--card:light-dark(#fff,#1c193f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:24px}p{margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.lead{color:var(--sub);max-width:42em;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:99px;border:2px solid transparent;background:var(--pink);color:#1b1040;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}.btn.line{background:none;border-color:currentColor;color:inherit}
+header{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff;display:flex;align-items:center;gap:24px;padding:8px max(5vw,16px);min-height:64px}
+header b{font:400 22px/1.1 "Do Hyeon",sans-serif}header>a{text-decoration:none;flex:0 1 auto;min-height:44px;display:flex;align-items:center}
+nav{display:flex;gap:2px;margin-left:auto}@media(min-width:1081px){#big{order:3}header .btn{order:4}}nav a{padding:10px 13px;text-decoration:none;border-radius:99px;white-space:nowrap;font-size:16px}nav a:hover{background:#ffffff1f}
+header .btn{min-height:44px;padding:6px 18px}
+#menu{display:none}
+.hero{background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:min(660px,86vh);overflow:hidden}
+.hero>div{padding:56px 24px 56px max(5vw,16px);align-self:center;justify-self:end;width:min(100%,660px)}
+.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.08}
+.hero p b{display:block;color:#fff;font-size:21px;line-height:1.5;margin-bottom:10px}.hero p{margin:20px 0 28px;font-size:18px;color:#dcd8ff;max-width:27em}
+.hero svg{width:100%;height:100%;display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.cls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:36px}
+.cls button{text-align:left;background:none;border:0;border-top:2px solid var(--line);padding:20px 0 26px;cursor:pointer;display:grid;gap:6px;align-content:start}
+.cls button:hover{border-color:var(--rose)}.cls span{color:var(--sub);font-size:16px}.cls em{font-style:normal;color:var(--rose);font-weight:700;font-size:15px;margin-top:4px}
+#studio{background:var(--soft)}
+.tool{margin-top:32px;background:var(--card);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pick{padding:clamp(20px,3vw,36px);display:grid;gap:20px;align-content:start}
+label,legend{display:block;font-weight:700;margin-bottom:6px;padding:0}
+input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{resize:vertical;display:block}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 15px;border-radius:99px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:15px}
+.chips [aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--bg);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{background:var(--navy);color:#fff;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.steps button{min-height:48px;border:0;border-radius:10px;background:#ffffff1c;color:#fff;cursor:pointer;font-size:15px;padding:4px 2px}
+.steps .done{background:#5a55b0}.steps [aria-current]{background:var(--pink);color:#1b1040;font-weight:700}
+#prompt{white-space:pre-wrap;background:var(--deep);border-radius:14px;padding:20px;flex:1;min-height:300px;font-size:16px}
+.out .note{color:#cfcaf7;font-size:15px}
+#shelf{background:var(--navy);color:#fff}#shelf .lead{color:#dcd8ff}
+.books{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px;margin:36px 0}
+.bk{text-decoration:none;font-size:15px;line-height:1.4;display:grid;gap:12px;align-content:start}.bk img{width:100%;height:auto;display:block;border-radius:3px 8px 8px 3px;box-shadow:0 12px 0 -5px #0b0a30}.bk:hover span{text-decoration:underline}
+.sub{display:flex;flex-wrap:wrap;gap:16px 44px;align-items:center;border-top:2px solid #ffffff40;padding-top:28px}.sub strong{display:block;font:400 34px/1.15 "Do Hyeon",sans-serif;color:var(--lamp)}.sub .btn{margin-left:auto}
+.life{display:grid;grid-template-columns:5fr 20fr 9fr;margin-top:40px;gap:6px}
+.life div{padding:22px 20px 26px;color:#1b1040;border-radius:4px}.life strong{font:400 clamp(28px,4vw,46px)/1.1 "Do Hyeon",sans-serif;display:block;margin-bottom:8px}
+.life div:nth-child(1){background:#ffc6da}.life div:nth-child(2){background:var(--pink)}.life div:nth-child(3){background:var(--lamp)}
+.say{font-size:19px;margin-top:32px;max-width:36em}
+#links{background:var(--lamp);color:#1b1040}
+.sns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:28px}
+.sns a{display:block;text-decoration:none;border-top:2px solid #1b104055;padding:18px 0 22px}.sns a:hover b{text-decoration:underline}.sns b{font:400 25px/1.2 "Do Hyeon",sans-serif;display:block}.sns span{font-size:15px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.ask form{display:grid;gap:16px;margin-top:0}.ask dl{margin:28px 0;display:grid;gap:18px}dt{font-weight:700;color:var(--rose)}dd{margin:0;font-size:18px}
+.tel{font:400 clamp(34px,5vw,52px)/1.1 "Do Hyeon",sans-serif;text-decoration:none;white-space:nowrap}
+#msg{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:16px;font-size:16px}
+.go{border-top:1px solid #ffffff38;padding-top:16px;display:grid;gap:10px;justify-items:start}.go .row a{min-height:44px;display:inline-flex;align-items:center;padding:6px 18px;border-radius:99px;background:#ffffff1c;text-decoration:none}.go .row a:hover{background:#ffffff36}
+.faq{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}.faq details{border-top:2px solid var(--rose)}summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}.faq p{padding-bottom:16px;font-size:16px}@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+#big{background:none;border:1.5px solid #ffffff70;color:#fff;border-radius:99px;min-height:44px;padding:6px 14px;cursor:pointer;flex:none}#big[aria-pressed=true]{background:var(--lamp);color:#1b1040}.big main{zoom:1.18}
+.star{background:var(--pink);color:#1b1040;border-radius:24px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}.star .btn{background:var(--navy);color:#fff}.star .small{color:#1b1040;margin-top:12px}.tag{font-weight:700;margin-bottom:8px}.star h2+p{margin-top:14px}
+.star ul,.star ol{list-style:none;margin:0;padding:0}.star ul{margin:20px 0 24px;display:grid;gap:8px}.star ul b{display:inline-block;width:3.2em}.star ol li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0;border-top:2px solid #1b104040}.star ol li:first-child{border:0}.star ol b{font:400 34px/1 "Do Hyeon",sans-serif}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}.story a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none}.story img{width:100%;height:auto;border-radius:3px 7px 7px 3px;display:block}.story b{display:block;color:var(--rose)}.story a:hover span{text-decoration:underline}
+#gallery{background:var(--soft)}.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}.show .btn{margin-top:22px}.goal{margin:20px 0 0;padding-left:1.4em;font-size:18px;display:grid;gap:6px}.goal li::marker{color:var(--rose);font-weight:700}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-bottom:12px solid var(--rose);padding:0 12px}.slots i{font:400 clamp(16px,1.8vw,22px)/1.25 "Do Hyeon",sans-serif;aspect-ratio:3/4.2;border:2.5px dashed var(--rose);border-bottom:0;border-radius:4px 10px 0 0;display:grid;place-items:center;text-align:center;color:var(--rose)}
+@media(max-width:860px){.star,.show,.story{grid-template-columns:minmax(0,1fr)}}
+.voice{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:0;padding:16px;border-radius:14px;background:var(--soft);cursor:pointer}.voice b{display:block}.voice input{width:28px;height:28px;min-height:0;flex:none;accent-color:var(--rose)}
+.small{font-size:15px;color:var(--sub)}
+footer{background:var(--deep);color:#dcd8ff;padding:36px max(5vw,16px);font-size:15px}footer b{color:#fff;font:400 22px "Do Hyeon",sans-serif}
+.dock{display:none}
+@media(max-width:1080px){nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;padding:8px max(5vw,16px) 20px}nav.open{display:flex}nav a{padding:13px 4px}
+#big{margin-left:auto}#menu{display:inline-flex;background:none;border:1.5px solid #ffffff70;color:#fff;border-radius:99px;min-height:44px;padding:6px 18px;align-items:center;cursor:pointer}header .btn{display:none}
+.cls{grid-template-columns:1fr 1fr}.books{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.tool,.ask{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.books{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){header{gap:8px}header b{font-size:17px}#big,#menu{padding:6px 11px;font-size:15px}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero>div{padding:36px max(5vw,16px) 24px;justify-self:stretch}.hero svg{height:300px}
+.cls{grid-template-columns:minmax(0,1fr)}.sns{grid-template-columns:minmax(0,1fr)}.books{grid-template-columns:1fr 1fr}.life{grid-template-columns:minmax(0,1fr)}
+body{padding-bottom:64px}.dock{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);background:var(--deep);color:#fff}.dock a{min-height:62px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:15px}.dock a:last-child{background:var(--pink);color:#1b1040}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a href="#home"><b>조은애의 AI글쓰기 제작소</b></a>
+<button id="big" aria-pressed="false">글자 크게</button><button id="menu" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav"><a href="#main-class">강의</a><a href="#studio">책 만들기</a><a href="#shelf">책장</a><a href="#about">강사 소개</a><a href="#links">SNS</a><a href="#contact">오시는 길</a></nav>
+<a class="btn" href="#contact">수강 신청</a></header>
+
+<main>
+<section class="hero" id="home"><div>
+<h1>조은애의<br>AI글쓰기 제작소</h1>
+<p><b>컴퓨터가 서툴러도 괜찮습니다. 살아온 이야기면 충분합니다.</b> 간호사 5년, 미용실과 동안연구실 20년을 지나 책을 쓰는 은애쌤이 시니어의 첫 책을 함께 만듭니다.</p>
+<div class="row"><a class="btn" href="#studio">내 책 시작하기</a><a class="btn line" href="https://conea252.upaper.kr">은애쌤 책방 가기</a></div></div>
+<svg viewBox="0 0 720 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="무등산이 보이는 밤 창가에서 노트북으로 글을 쓰는 작가의 뒷모습">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd45e" stop-opacity=".6"/><stop offset="1" stop-color="#ffd45e" stop-opacity="0"/></radialGradient>
+<linearGradient id="hair" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a4f"/><stop offset="1" stop-color="#3d2140"/></linearGradient>
+<clipPath id="win"><rect x="70" y="50" width="580" height="410" rx="10"/></clipPath></defs>
+<rect width="720" height="640" fill="#1c1a5e"/>
+<g clip-path="url(#win)"><rect x="70" y="50" width="580" height="410" fill="url(#sky)"/>
+<circle cx="188" cy="136" r="42" fill="#fff1c4"/><circle cx="174" cy="126" r="7" fill="#f5dfa0"/><circle cx="200" cy="150" r="10" fill="#f5dfa0"/>
+<g id="stars" fill="#fff"></g>
+<path d="M70 330Q170 262 250 272Q330 200 420 208Q500 204 560 262Q610 276 650 300V460H70Z" fill="#a066b0"/>
+<path d="M372 226l8-26 8 20 7-26 9 22 8-24 9 24 9-18 8 24 60 40-150 4Z" fill="#8a56a4"/>
+<path d="M70 372Q190 318 310 352T650 334V460H70Z" fill="#6b4596"/>
+<path d="M70 412Q220 376 380 402T650 390V460H70Z" fill="#43307c"/>
+<g id="town"></g></g>
+<path d="M70 50h580v410H70zM360 50v410M70 190h580" fill="none" stroke="#fbe3ec" stroke-width="12"/>
+<path d="M50 460h620v18H50z" fill="#ffd9e6"/>
+<path d="M20 30h680" stroke="#ffd45e" stroke-width="8" stroke-linecap="round"/>
+<path d="M28 34h92q6 190-34 392H28Z" fill="#ff7fae"/><path d="M52 34q8 200-6 392M84 34q4 200-12 392" stroke="#d95b8d" stroke-width="7" fill="none"/>
+<path d="M692 34h-92q-6 190 34 392h58Z" fill="#ff7fae"/><path d="M668 34q-8 200 6 392M636 34q-4 200 12 392" stroke="#d95b8d" stroke-width="7" fill="none"/>
+<circle cx="560" cy="430" r="210" fill="url(#glow)"/>
+<rect y="545" width="720" height="95" fill="#8c3f5f"/><rect y="545" width="720" height="12" fill="#c4688a"/>
+<!-- lamp -->
+<path d="M604 545V428L552 372" stroke="#ffe9a8" stroke-width="10" fill="none" stroke-linejoin="round"/><ellipse cx="604" cy="546" rx="42" ry="9" fill="#ffd45e"/><path d="M504 404q-2-54 52-60l24 22q-16 46-76 38Z" fill="#ffd45e"/><path d="M504 404q40 8 62-16l-8 26q-28 14-54-10Z" fill="#fff6d2"/>
+<!-- books -->
+<g><rect x="60" y="521" width="140" height="24" rx="4" fill="#ffd45e"/><rect x="72" y="497" width="120" height="24" rx="4" fill="#5b56c4"/><rect x="64" y="473" width="128" height="24" rx="4" fill="#ff7fae"/><path d="M84 473h9v24h-9zM92 497h9v24h-9zM80 521h9v24h-9z" fill="#ffffffa0"/>
+<path d="M112 473l-7-44h44l-7 44Z" fill="#dff3f4"/><path d="M127 432Q122 390 106 372M128 432Q130 380 148 356" stroke="#4f9a7c" stroke-width="5" fill="none"/><circle cx="104" cy="366" r="17" fill="#ff5b8f"/><circle cx="104" cy="366" r="7" fill="#ffd45e"/><circle cx="150" cy="350" r="20" fill="#fff"/><circle cx="150" cy="350" r="8" fill="#ffd45e"/></g>
+<!-- laptop -->
+<rect x="226" y="398" width="262" height="150" rx="10" fill="#e9e6fb"/><rect x="236" y="408" width="242" height="130" rx="4" fill="#fffdf4"/>
+<path d="M250 428h66M250 446h52M250 464h58M412 428h50M418 446h44M412 464h38" stroke="#b7aedd" stroke-width="7" stroke-linecap="round"/>
+<!-- writer -->
+<path d="M206 640Q208 548 298 530L358 512 418 530Q508 548 512 640Z" fill="#fff"/><path d="M418 530Q508 548 512 640H452Q456 566 418 530Z" fill="#ffeab6"/><path d="M206 640Q208 548 298 530 262 572 262 640Z" fill="#d5cdf2"/>
+<path d="M332 486h52v36q-26 20-52 0Z" fill="#e8aa95"/><path d="M322 520q36 22 72 0l6 13q-42 24-84 0Z" fill="#ff7fae"/>
+<path d="M358 376c-50 0-76 36-72 78 2 32 20 54 40 56 20 8 44 8 64 0 20-2 38-24 40-56 4-42-22-78-72-78Z" fill="url(#hair)"/>
+<path d="M356 384q-44 32-34 118M362 384q46 34 32 118M380 386q38 26 34 92" stroke="#b06a5e" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+<!-- mug -->
+<path d="M632 500h48v36q-2 9-12 9h-24q-10 0-12-9Z" fill="#ff7fae"/><path d="M632 508q-18 0-16 14t18 10" fill="none" stroke="#ff7fae" stroke-width="7"/>
+</svg></section>
+
+<section class="band" id="main-class"><div class="in"><div class="star"><div><p class="tag">대표 강의</p><h2>AI 전자책 × 블로그 실전반</h2><p>AI가 처음인 50~70대를 위한 4주 과정입니다. 내 경험을 전자책으로 쓰고, 그 내용을 블로그 글로 이어 갑니다.</p>
+<ul><li><b>4주</b>주 1회 2시간, 모두 8시간</li><li><b>완성</b>전자책 초안 1권, 블로그 글 1편, AI 이미지</li></ul>
+<button type="button" class="btn" id="star">이 강의 신청하기</button><p class="small">다음 일정과 수강료는 문자로 안내해 드립니다.</p></div>
+<ol><li><b>1주</b><span>챗GPT 기초를 익히고 주제, 제목, 목차를 만듭니다</span></li><li><b>2주</b><span>내 경험을 담아 전자책 초안을 씁니다</span></li><li><b>3주</b><span>전자책 내용을 블로그 글로 바꿉니다</span></li><li><b>4주</b><span>AI 이미지를 만들고 블로그 글을 완성합니다</span></li></ol></div></div></section>
+
+<section class="band" id="classes" style="padding-top:0"><div class="in"><h2>이런 것도 배울 수 있어요</h2><p class="lead">컴퓨터가 서툴러도 괜찮습니다. 관심 있는 분야를 누르면 신청 문자에 바로 담깁니다. </p><div class="cls" id="cls"></div></div></section>
+
+<section class="band" id="studio"><div class="in"><h2>여덟 번 붙여 넣으면 책 한 권의 뼈대가 됩니다</h2><p class="lead">주제와 독자를 고르면 단계마다 AI에게 줄 요청문이 만들어집니다. 복사해서 챗GPT, 클로드, 제미나이에 순서대로 붙여 넣으세요.</p>
+<div class="tool"><div class="pick">
+<fieldset><legend>주제 고르기</legend><div class="chips" id="groups" style="margin-bottom:12px"></div><div class="chips" id="topics"></div></fieldset>
+<div><label for="topic">내 주제 직접 쓰기</label><input id="topic" maxlength="80" placeholder="예: 엄마에게 배운 김치 이야기"></div>
+<div class="two"><div><label for="kind">책 종류</label><select id="kind"><option>에세이 전자책</option><option>실용서 전자책</option><option>어린이 동화책</option><option>종이책(POD)</option></select></div>
+<div><label for="reader">읽을 사람</label><select id="reader"><option>50~60대 또래 독자</option><option>60~70대 시니어</option><option>자녀와 손주</option><option>초등학생과 부모</option><option>창업을 준비하는 사람</option><option>건강에 관심 있는 사람</option></select></div></div>
+<div class="two"><div><label for="tone">말투</label><select id="tone"><option>따뜻한 존댓말</option><option>친구 같은 말투</option><option>차분한 설명체</option></select></div>
+<div><label for="count">꼭지 수</label><select id="count"><option>10</option><option>20</option><option selected>35</option><option>50</option></select></div></div>
+<label class="voice" for="voice"><input type="checkbox" id="voice"><span><b>자판 대신 말로 답할게요</b>AI 앱의 글 쓰는 칸을 누르고, 휴대폰 자판에 있는 마이크를 눌러 말씀하세요. 말한 내용을 AI가 글로 다듬도록 요청문이 바뀝니다.</span></label>
+</div><div class="out"><div class="steps" id="steps"></div><h3 id="stitle"></h3><div id="prompt" tabindex="0" aria-live="polite"></div>
+<div class="row"><button class="btn" id="copy">복사하기</button><button class="btn line" id="prev">이전</button><button class="btn line" id="next">다음 단계</button></div><p class="note" id="prog"></p>
+<div class="go"><b>복사한 다음, 쓰시는 AI를 열어 붙여 넣으세요</b><div class="row"><a href="https://chatgpt.com">챗GPT</a><a href="https://claude.ai/new">클로드</a><a href="https://gemini.google.com">제미나이</a></div></div>
+<div class="go"><b>혼자 하기 어려우신가요?</b><button type="button" class="btn line" id="help">이 주제로 은애쌤에게 배우기</button></div></div></div>
+<div class="faq"><details><summary>돈이 드나요?</summary><p>이 도구는 무료입니다. 챗GPT, 클로드, 제미나이도 무료로 시작할 수 있고, 하루에 쓸 수 있는 양에는 제한이 있습니다.</p></details>
+<details><summary>AI가 쓴 글을 그대로 책으로 내도 되나요?</summary><p>그대로 내지 말고 꼭 내 경험과 내 말투로 고쳐 주세요. 사실과 숫자는 직접 확인하고, 등록할 서점의 AI 활용 표시 규정도 살펴보세요. 건강 이야기는 특히 조심해야 합니다.</p></details>
+<details><summary>가족이나 이웃 이야기를 써도 되나요?</summary><p>책에 나오는 분께 먼저 보여 드리고 허락을 받으세요. 허락받기 어렵다면 이름, 사는 곳, 직업처럼 누구인지 알 수 있는 내용을 빼거나 바꿔 주세요. 남의 병이나 돈, 다툼 이야기는 쓰지 않는 편이 안전합니다.</p></details>
+<details><summary>제가 적은 내용은 어디에 저장되나요?</summary><p>고른 주제와 진행 상황만 지금 쓰시는 기기에 저장됩니다. 은애쌤에게 자동으로 전달되지 않습니다.</p></details></div></div></section>
+
+<section class="band" id="shelf"><div class="in"><h2>은애쌤의 책장</h2><p class="lead">유페이퍼 조은애북스에서 판매 중인 책들입니다. 표지를 누르면 책 소개로 이동합니다.</p><div class="books" id="books"></div><div class="sub"><div><strong>103권</strong>구독으로 읽는 전자책</div><div><strong>9,900원</strong>1개월 구독</div><div><strong>48,900원</strong>1년 구독</div><a class="btn" href="https://conea252.upaper.kr">책방에서 구독하기</a></div><p class="small" style="color:#cfcaf7;margin-top:18px">2026년 12월 책방 게시 기준. 최신 권수와 가격은 책방에서 확인하세요.</p></div></section>
+
+<section class="band" id="about"><div class="in"><h2>강사 조은애</h2>
+<div class="life"><div><strong>5년</strong>간호사로 환자 곁을 지켰습니다</div><div><strong>20년</strong>미용실과 눈썹문신 동안연구실을 운영했습니다</div><div><strong>지금</strong>SNS마케팅과 한의학을 공부하고 있습니다</div></div>
+<p class="say">병원에서는 몸을, 미용실에서는 마음을 들여다보았습니다. 그 세월이 모두 글감이 되었습니다.</p>
+<h3 style="margin-top:44px">살아온 시간이 이렇게 책이 되었습니다</h3>
+<div class="story"><a href="https://conea252.upaper.kr/content/1236284"><img src="covers/1236284.jpg" width="360" height="514" loading="lazy" alt=""><span><b>몸을 돌보던 시간</b>하루 10분, 얼굴이 편안해지는 시간</span></a>
+<a href="https://conea252.upaper.kr/content/1167384"><img src="covers/1167384.jpg" width="360" height="514" loading="lazy" alt=""><span><b>미용실에서 보낸 시간</b>컬러를 알면 염색이 보인다</span></a>
+<a href="https://conea252.upaper.kr/content/1231033"><img src="covers/1231033.jpg" width="360" height="514" loading="lazy" alt=""><span><b>AI를 배우는 지금</b>AI 직원 8명, 월급 없이 고용했습니다</span></a></div>
+<p class="say">여러분이 지나온 시간에도 이미 책 한 권이 들어 있습니다. 첫 문장부터 함께 찾아 드리겠습니다.</p></div></section>
+
+<section class="band" id="gallery"><div class="in show"><div><h2>수강생 첫 책 전시</h2><p class="lead">함께 만든 첫 책이 이 자리에 놓입니다. 첫 번째 자리가 아직 비어 있습니다.</p><ol class="goal"><li>제목 한 줄 정하기</li><li>내 이야기 세 편 쓰기</li><li>표지 한 장 만들기</li><li>은애쌤과 다듬어 전시하기</li></ol><button type="button" class="btn" id="slot">첫 자리 신청하기</button></div><div class="slots" aria-hidden="true"><i>첫 번째<br>책</i><i>두 번째<br>책</i><i>세 번째<br>책</i></div></div></section>
+
+<section class="band" id="links"><div class="in"><h2>여기서도 만나요</h2><div class="sns" id="sns"></div></div></section>
+
+<section class="band" id="contact"><div class="in ask"><div><h2>수강 신청</h2><dl>
+<div><dt>전화·문자</dt><dd><a class="tel" href="tel:01036253109">010-3625-3109</a></dd></div>
+<div><dt>이메일</dt><dd><a href="mailto:conea252@naver.com">conea252@naver.com</a></dd></div>
+<div><dt>오시는 길</dt><dd id="addr">광주광역시 서구 화정동 127-1<br>무등파크상가 201호</dd></div></dl>
+<div class="row"><a class="btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%ED%99%94%EC%A0%95%EB%8F%99%20127-1">네이버 지도</a><button class="btn line" id="caddr">주소 복사</button></div></div>
+<form id="form"><div><label for="name">이름</label><input id="name" autocomplete="name" maxlength="30"></div>
+<div><label for="want">관심 분야</label><select id="want"></select></div>
+<div><label for="memo">궁금한 점</label><textarea id="memo" rows="3" maxlength="300"></textarea></div>
+<div><b>보낼 신청 문자</b><div id="msg" style="margin-top:6px"></div></div>
+<div class="row"><a class="btn" id="sms" href="sms:01036253109">문자로 신청하기</a><button type="button" class="btn line" id="cmsg">신청 글 복사</button></div>
+<p class="small">문자 앱이 열리면 전송을 눌러야 신청됩니다. 신청 글은 자동으로 복사되니, 문자 앱이 열리지 않으면 010-3625-3109로 붙여 넣어 보내 주세요.</p>
+<p class="small">카톡이 편하시면 <a href="https://open.kakao.com/o/gM8ePrKe">조조캠퍼스</a>로 오세요.</p></form></div></section>
+</main>
+<footer><div class="in"><b>조은애의 AI글쓰기 제작소</b><br>광주광역시 서구 화정동 127-1 무등파크상가 201호 · 010-3625-3109 · conea252@naver.com</div></footer>
+<div class="dock" role="navigation" aria-label="아래 메뉴"><a href="#home">홈</a><a href="#studio">책 만들기</a><a href="#shelf">책장</a><a href="#contact">신청</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='joeunae-studio-v1';
+const STAR='AI 전자책 × 블로그 실전반',CL=[['무료특강','AI가 처음인 분을 위한 첫 만남. 무엇을 할 수 있는지 함께 봅니다.'],['전자책 만들기','주제 찾기부터 원고, 표지, 유페이퍼 등록까지.'],['종이책 만들기','쓴 원고를 주문형 인쇄(POD) 종이책으로 다듬습니다.'],['어린이 동화책','전래동화와 가족 이야기를 그림이 있는 책으로.'],['블로그 글쓰기','하루의 경험을 이웃이 찾아 읽는 글로 바꿉니다.'],['AI 쇼츠 영상','대본, 그림, 자막을 AI와 함께 짧은 영상으로.'],['책 홍보 영상','완성한 책을 1분 안에 소개하는 영상을 만듭니다.'],['SNS마케팅','블로그, 유튜브, 인스타그램을 가게와 책방에 잇습니다.']];
+const T={'일과 인생':['간호사로 보낸 밤들','미용실 의자에 앉았던 사람들','눈썹 하나로 달라진 하루','다시 배우는 60대','자녀에게 남기고 싶은 말'],'건강한 습관':['아침 10분 몸 깨우기','부엌에서 만나는 약초','잘 자는 사람의 저녁'],'어린이 이야기':['할머니가 들려주는 전래동화','빨간 장화의 모험','무등산에 사는 다람쥐'],'추억과 고향':['엄마의 반찬','시장 골목의 아침','광주에서 보낸 사계절']};
+const B=[[1236284,'하루 10분, 얼굴이 편안해지는 시간'],[1234308,'나이 들어 추억을 쌓고 싶은 당신에게'],[1231033,'AI 직원 8명, 월급 없이 고용했습니다'],[1220402,'하루 1분으로 시작하는 AI 음악 플레이리스트'],[1206858,'얼굴 없이 20초 쇼핑 쇼츠로 첫 수익 만들기'],[1198823,'티스토리 애드센스'],[1192600,'연등에 스며든 마음 화순 운산암 산사음악회 이야기'],[1167384,'컬러를 알면 염색이 보인다'],[1163930,'10년 젊어지는 비법'],[1184448,'골반 교정의 기적'],[1201281,'한솔 화목보일러 20년을 지키는 난방의 힘'],[1210727,'부자 되는 법']];
+const L=[['내 책방','conea252.upaper.kr','https://conea252.upaper.kr'],['블로그','blog.naver.com/conea252','https://blog.naver.com/conea252'],['유튜브','@seniorjojocampus','https://www.youtube.com/@seniorjojocampus'],['카톡 조조캠퍼스','오픈채팅방 들어가기','https://open.kakao.com/o/gM8ePrKe'],['인스타그램','@good_i_healthcoach','https://www.instagram.com/good_i_healthcoach/'],['페이스북','jo.eun.ae.396578','https://www.facebook.com/jo.eun.ae.396578?locale=ko_KR']];
+const base=s=>`나는 책을 쓰고 있어.\n- 주제: ${s.topic.trim()||'내 이야기'}\n- 책 종류: ${s.kind}\n- 읽을 사람: ${s.reader}\n- 말투: ${s.tone}\n\n`;
+const safe='\n\n모르는 사실, 통계, 인용은 지어내지 말고 [확인 필요]라고 적어 줘.';
+const ST=[
+['주제','주제를 또렷하게',s=>base(s)+`바로 쓰지 말고, 내 경험을 끌어낼 질문 10개를 한 번에 하나씩 해 줘. 내 답을 모두 들은 다음 아래를 정리해 줘.\n1. 이 책이 답하는 질문 한 문장\n2. 나만 쓸 수 있는 이유 3가지\n3. 독자가 얻는 것 3가지`],
+['모양','책의 모양 정하기',s=>base(s)+`꼭지 ${s.count}개로 구성할 거야. 책의 형식을 3가지 제안하고 장단점을 비교해 줘. 각 안에 장 수, 꼭지당 글자 수, 그림 수, 예상 쪽수를 넣고 가장 알맞은 하나를 추천해 줘.`],
+['제목','눈길이 가는 제목',s=>base(s)+`제목과 부제를 짝지어 15개 만들어 줘. 감성형, 궁금증형, 실용형으로 5개씩 나눠 줘. 과장된 표현은 빼고, 가장 좋은 3개와 고른 이유를 알려 줘.`],
+['차례',`흐름이 있는 차례`,s=>base(s)+`꼭지 ${s.count}개의 차례를 짜 줘. 장마다 역할을 한 줄로 쓰고, 꼭지마다 제목과 담을 장면을 한 줄로 적어 줘. 겹치는 꼭지가 없는지 마지막에 점검해 줘.`],
+['원고','한 꼭지씩 쓰기',s=>base(s)+`확정한 차례의 1번 꼭지를 써 줘. ${s.kind==='어린이 동화책'?'짧은 문장과 대화, 소리 내어 읽기 좋은 리듬으로 써 줘.':'구체적인 장면으로 시작하고, 1,000~1,500자로 써 줘.'} 다 쓰면 멈추고 내가 "다음"이라고 하면 이어서 써 줘. 내 경험이 필요한 곳은 [내 이야기]로 비워 줘. 다른 사람이 나오면 누구인지 알아볼 수 있는 내용을 표시하고, 바꿔 쓸 방법을 알려 줘.`+safe],
+['그림','표지와 삽화',s=>base(s)+`표지 그림 요청문 3개와 장마다 삽화 요청문 1개씩을 만들어 줘. 모든 그림이 한 책처럼 보이도록 색, 화풍, 주인공의 모습을 먼저 정해 줘. 그림 안에는 글자를 넣지 말고, 특정 작가의 화풍을 따라 하지 마.`],
+['출간','등록 정보 준비',s=>base(s)+`전자책 서점에 등록할 글을 만들어 줘.\n- 한 줄 소개\n- 책 소개 500자\n- 작가 소개 200자(내 약력을 먼저 물어봐 줘)\n- 검색어 10개\n- 어울리는 분류 3개\n- 출간 전 점검표(맞춤법, 저작권, 그림, 차례 연결, 책에 나오는 사람의 허락)`+safe],
+['알리기','책을 알리는 글',s=>base(s)+`책이 나왔어. 홍보 글을 만들어 줘.\n- 블로그 글 1편(1,500자)\n- 인스타그램 글 3개\n- 40초 쇼츠 대본 1개(장면, 내레이션, 자막)\n- 카톡방에 올릴 짧은 안내문 1개`+safe]];
+let S={topic:'미용실 의자에 앉았던 사람들',group:'일과 인생',kind:'에세이 전자책',reader:'50~60대 또래 독자',tone:'따뜻한 존댓말',count:'35',step:0,voice:false,done:[],name:'',want:STAR,memo:''};
+const F=['topic','kind','reader','tone','count','name','want','memo'];
+const save=()=>{try{const{name,memo,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const msg=()=>`안녕하세요, 은애쌤.${S.name.trim()?` ${S.name.trim()}입니다.`:''}\n홈페이지에서 보고 「${S.want}」 수강을 신청합니다.${S.memo.trim()?'\n'+S.memo.trim():''}`;
+const chips=(a,on)=>a.map(x=>`<button type="button" aria-pressed="${x===on}">${x}</button>`).join('');
+function drawOut(){
+ $('steps').innerHTML=ST.map((s,i)=>`<button data-i="${i}" class="${S.done.includes(i)?'done':''}" ${i===S.step?'aria-current="step"':''}>${s[0]}</button>`).join('');
+ $('stitle').textContent=ST[S.step][1];$('prompt').textContent=ST[S.step][2](S)+(S.voice?'\n\n나는 자판 대신 말로 답할 거야. 잘못 받아 적힌 말이나 되풀이되는 말이 있어도 뜻을 살려 정리해 줘. 뜻이 분명하지 않으면 짐작하지 말고 짧게 다시 물어봐 줘. 내 말투와 사투리는 살려 줘.':'');
+ $('prev').disabled=S.step===0;$('prev').style.opacity=S.step?1:.4;$('next').textContent=S.step===7?'처음으로':'다음 단계';
+ $('prog').textContent=S.done.length?`${S.done.length}단계를 복사했습니다. 이 기기에 진행 상황이 저장됩니다.`:'복사한 단계는 색이 바뀝니다.';
+ $('msg').textContent=msg();$('sms').href='sms:01036253109?body='+encodeURIComponent(msg());save();
+}
+function drawTopics(){$('groups').innerHTML=chips(Object.keys(T),S.group);$('topics').innerHTML=chips(T[S.group],S.topic)}
+async function copy(text,b){const o=b.dataset.t||=b.textContent;let ok=true;
+ try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+ b.textContent=ok?'복사했습니다':'글을 길게 눌러 복사하세요';setTimeout(()=>b.textContent=o,1800);return ok}
+$('cls').innerHTML=CL.map(c=>`<button data-c="${c[0]}"><h3>${c[0]}</h3><span>${c[1]}</span><em>신청하기</em></button>`).join('');
+$('want').innerHTML=`<option>${STAR}</option>`+CL.map(c=>`<option>${c[0]}</option>`).join('');
+$('books').innerHTML=B.map(b=>`<a class="bk" href="https://conea252.upaper.kr/content/${b[0]}"><img src="covers/${b[0]}.jpg" width="360" height="514" loading="lazy" alt=""><span>${b[1]}</span></a>`).join('');
+$('sns').innerHTML=L.map(l=>`<a href="${l[2]}"><b>${l[0]}</b><span>${l[1]}</span></a>`).join('');
+$('stars').innerHTML=[[270,90],[310,150],[420,100],[470,146],[520,86],[560,160],[600,110],[140,240],[290,226],[590,216],[240,176]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3+1.5}"/>`).join('');
+$('town').innerHTML=[[130,404,44],[186,416,30],[222,396,36],[500,398,34],[540,380,40],[588,402,46]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="80" fill="#2a2263"/><path d="M${x+8} ${y+12}h7M${x+w-15} ${y+12}h7M${x+8} ${y+28}h7" stroke="#ffd45e" stroke-width="8"/>`).join('');
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){S.group=b.textContent;drawTopics();save()}};
+$('topics').onclick=e=>{const b=e.target.closest('button');if(b){S.topic=$('topic').value=b.textContent;S.step=0;S.done=[];drawTopics();drawOut()}};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){S.step=+b.dataset.i;drawOut();$('steps').children[S.step].focus()}};
+$('prev').onclick=()=>{if(S.step){S.step--;drawOut()}};$('next').onclick=()=>{S.step=(S.step+1)%8;drawOut()};
+$('copy').onclick=async e=>{const i=S.step;if(await copy($('prompt').textContent,e.currentTarget)&&!S.done.includes(i)){S.done.push(i);drawOut()}};
+$('caddr').onclick=e=>copy('광주광역시 서구 화정동 127-1 무등파크상가 201호',e.currentTarget);
+$('cls').onclick=e=>{const b=e.target.closest('button');if(b){S.want=$('want').value=b.dataset.c;drawOut();$('contact').scrollIntoView()}};
+$('sms').onclick=()=>{navigator.clipboard?.writeText(msg()).catch(()=>{})};
+$('help').onclick=()=>{S.want=$('want').value=S.kind==='어린이 동화책'?'어린이 동화책':S.kind.startsWith('종이책')?'종이책 만들기':'전자책 만들기';S.memo=$('memo').value=`「${S.topic.trim()||'내 이야기'}」로 책을 써 보고 싶습니다.`;drawOut();$('contact').scrollIntoView()};
+$('star').onclick=()=>{S.want=$('want').value=STAR;drawOut();$('contact').scrollIntoView()};
+$('slot').onclick=()=>{S.want=$('want').value=STAR;S.memo=$('memo').value='제 첫 책을 만들어 전시하고 싶습니다.';drawOut();$('contact').scrollIntoView()};
+$('voice').onchange=e=>{S.voice=e.target.checked;drawOut()};
+$('topic').onfocus=e=>e.target.select();
+const big=o=>{document.documentElement.classList.toggle('big',o);$('big').setAttribute('aria-pressed',o)};
+$('big').onclick=()=>{const o=!document.documentElement.classList.contains('big');big(o);try{localStorage.setItem(KEY+'-big',o?1:'')}catch(e){}};
+try{big(!!localStorage.getItem(KEY+'-big'))}catch(e){}
+$('cmsg').onclick=e=>copy(msg(),e.currentTarget);
+$('form').onsubmit=e=>e.preventDefault();
+F.forEach(f=>$(f).oninput=()=>{S[f]=$(f).value;if(f==='topic'){S.done=[];S.step=0;drawTopics()};drawOut()});
+const nav=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=()=>nav(!$('nav').classList.contains('open'));$('nav').onclick=()=>nav(false);
+const start=d=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ S={...S,...o,...(d||{})};if(!T[S.group])S.group=Object.keys(T)[0];if(!Array.isArray(S.done))S.done=[];if(!ST[S.step])S.step=0;
+ F.forEach(f=>$(f).value=S[f]);$('voice').checked=!!S.voice;drawTopics();drawOut()};
+start();
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?.(d=>{if(d&&d.topic!==undefined)start(d)});
+}
+</script>
+</body></html>
